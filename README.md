@@ -8,7 +8,7 @@ Live meeting copilot app for the TwinMind assignment:
 ## Submission Links
 
 - Deployed app URL: `https://twinmind-v2.vercel.app/`
-- Backend API URL: `https://twinmind-backend.orangesea-eb6514e1.westus2.azurecontainerapps.io/`
+- Backend API URL: `https://twinmind.saztech.org`
 - GitHub repository: `https://github.com/SD170/twinmind-v2`
 
 ## Tech Stack and Why
@@ -31,8 +31,8 @@ Live meeting copilot app for the TwinMind assignment:
 
 ## Project Structure
 
-- `frontend/` - React web client
-- `backend/` - FastAPI + graph pipeline + LLM clients
+- `apps/web/` - React web client
+- `apps/api/` - FastAPI + graph pipeline + LLM clients
 - `.context/` - assignment and notes
 
 ## Local Setup
@@ -40,7 +40,7 @@ Live meeting copilot app for the TwinMind assignment:
 ## 1) Backend
 
 ```bash
-cd backend
+cd apps/api
 python -m venv .venv
 source .venv/bin/activate
 pip install -e .[dev]
@@ -55,20 +55,21 @@ Notes:
 ## 2) Frontend
 
 ```bash
-cd frontend
-npm install
-npm run dev
+cd apps/web
+pnpm install
+pnpm dev
 ```
 
 If needed:
-- `VITE_API_BASE_URL` defaults to `http://127.0.0.1:8000`
+- The frontend reads `VITE_API_BASE_URL` (e.g. `https://twinmind.saztech.org`); it defaults to `http://127.0.0.1:8000`.
+- On Vercel, set the project **Root Directory** to `apps/web`.
 
 ## Docker (Backend)
 
 Build backend image:
 
 ```bash
-cd backend
+cd apps/api
 docker build -t twinmind-backend:latest .
 ```
 
@@ -162,12 +163,12 @@ This keeps the live path fast while still supporting deeper answers when the use
 
 Frontend:
 ```bash
-cd frontend
-npm run build
+cd apps/web
+pnpm build
 ```
 
 Backend:
 ```bash
-cd backend
+cd apps/api
 python -m compileall src/app
 ```

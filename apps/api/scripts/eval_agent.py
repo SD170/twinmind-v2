@@ -11,7 +11,7 @@ Unpatched file is restored if the re-run judge score is worse (or verify errors)
 Throttling: sleeps after each Groq call and after each /refresh, plus retries on 429/502/503.
 
 Usage (use uvicorn --reload so prompt edits are picked up):
-  cd backend
+  cd apps/api
   .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
   .venv/bin/python scripts/eval_agent.py --base-url http://127.0.0.1:8000
   # tune: --groq-sleep 3 --http-sleep 1.5 --reload-wait 6

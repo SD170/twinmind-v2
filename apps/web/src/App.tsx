@@ -122,9 +122,9 @@ function SuggestionGrid({
                 onOpenInChat(batchId, card, index)
               }
             }}
-            className={`glass-card p-sm rounded-xl ${ui.borderClass} group flex flex-col min-h-0 min-w-0 text-left
+            className={`glass-card animate-fade-rise p-sm rounded-xl ${ui.borderClass} group flex flex-col min-h-0 min-w-0 text-left
               cursor-pointer select-none
-              transition-[box-shadow,ring] duration-200
+              transition-[box-shadow,ring,transform] duration-200
               hover:ring-2 hover:ring-primary/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary/50 focus-visible:outline-offset-2
               ${busy ? 'ring-2 ring-primary/50 opacity-90 pointer-events-none' : ''}`}
           >
@@ -723,7 +723,7 @@ function App() {
   return (
     <main className="min-h-screen lg:h-screen lg:max-h-screen flex flex-col overflow-x-hidden max-w-full">
       <div className="flex flex-1 min-h-0 min-w-0 flex-col lg:flex-row">
-        <section className="w-full lg:w-1/4 lg:max-w-[min(28vw,24rem)] ui-column-rule-r flex flex-col bg-surface-container-lowest min-w-0 min-h-[36vh] lg:min-h-0">
+        <section className="w-full lg:w-1/4 lg:max-w-[min(28vw,24rem)] ui-column-rule-r animate-panel-enter flex flex-col bg-surface-container-lowest/90 min-w-0 min-h-[36vh] lg:min-h-0">
           <div className="px-4 sm:px-6 py-3 ui-section-header shrink-0">
             <div className="flex items-center justify-between gap-3 min-h-[3rem]">
               <div className="flex items-center gap-2 min-w-0 flex-wrap">
@@ -875,7 +875,7 @@ function App() {
           </div>
         </section>
 
-        <section className="flex-1 flex flex-col bg-background min-w-0 min-h-[38vh] lg:min-h-0">
+        <section className="flex-1 animate-panel-enter stagger-1 flex flex-col bg-background/70 min-w-0 min-h-[38vh] lg:min-h-0">
           <div className="px-4 sm:px-6 py-3 ui-section-header shrink-0">
             <div className="flex items-center justify-between gap-3 min-h-[3rem]">
               <div className="flex items-center gap-2 min-w-0 flex-1 flex-wrap">
@@ -1039,7 +1039,7 @@ function App() {
 
         <section
           ref={chatColumnRef}
-          className="w-full lg:w-1/4 lg:max-w-[min(28vw,24rem)] ui-column-rule-l flex flex-col bg-surface-container-lowest min-w-0 min-h-[34vh] lg:min-h-0"
+          className="w-full lg:w-1/4 lg:max-w-[min(28vw,24rem)] ui-column-rule-l animate-panel-enter stagger-2 flex flex-col bg-surface-container-lowest/90 min-w-0 min-h-[34vh] lg:min-h-0"
         >
           <div className="px-4 sm:px-6 py-3 ui-section-header shrink-0">
             <div className="flex items-center justify-between gap-3 min-h-[3rem]">
@@ -1087,7 +1087,7 @@ function App() {
                   {msg.role === 'assistant' ? 'Assistant' : 'You'}
                 </div>
                 <div
-                  className={`glass-card p-3 rounded-lg text-sm ${
+                  className={`glass-card animate-fade-rise p-3 rounded-lg text-sm ${
                     msg.role === 'assistant' ? 'text-on-surface/90' : 'text-primary/95 border-2 border-primary/35'
                   }`}
                 >

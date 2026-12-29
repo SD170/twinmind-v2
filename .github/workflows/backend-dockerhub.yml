@@ -6,7 +6,7 @@ on:
     branches:
       - master
     paths:
-      - "backend/**"
+      - "apps/api/**"
       - ".github/workflows/backend-dockerhub.yml"
 
 jobs:
@@ -33,8 +33,8 @@ jobs:
       - name: Build and push linux/amd64 image
         uses: docker/build-push-action@v6
         with:
-          context: ./backend
-          file: ./backend/Dockerfile
+          context: ./apps/api
+          file: ./apps/api/Dockerfile
           platforms: linux/amd64
           push: true
           tags: |
